@@ -1,0 +1,6 @@
+@StudentManagementWiev_HostAddress = http://localhost:5189
+
+GET {{StudentManagementWiev_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
