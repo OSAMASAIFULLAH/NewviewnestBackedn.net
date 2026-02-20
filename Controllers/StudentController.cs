@@ -11,34 +11,38 @@ namespace StudentManagementWiev.Controllers
     [ApiController]
     public class StudentController : ControllerBase
     {
-        public readonly Studentservices _StudentServices;
-        public StudentController(Studentservices studentServices)
+        public readonly StudentService _StudentServices;
+        public StudentController(StudentService studentServices)
         {
             _StudentServices = studentServices;
         }
         [HttpGet]
-        public async Task<ActionResult<List<Students>>> Get(string? search = null, string? sortby = null)
+        public async Task<ActionResult<List<Student>>> Get(string? search = null, string? sortby = null)
         {
           var data=await _StudentServices.GetStudents(search,sortby);
-            if (data == null)
-            {
-                return NotFound("students datas not found ");
-            }
+         
             return Ok(data);
         }
 
         [HttpPost("AddStudent")]
-        public async Task<ActionResult<Students>> Create(CreateStudentDtos std1)
+        public async Task<ActionResult<Student>> Create(CreateStudentDtos createStudentDtos)
         {
-            var data =await _StudentServices.UbdateStudent(std1);
+                var data = await _StudentServices.CreateStudent(createStudentDtos);
             return Ok(data);
 
         }
         [HttpPatch("Update")]
-        public async Task<ActionResult<Students>> Update(UpdateStudentDto std1,int id)
+        public async Task<ActionResult<Student>> Update(UpdateStudentDto updateStudentDto,int id)
         {
-            var data = await _StudentServices.UbdateStudent(std1,id);
-            return Ok(data);
+            try
+            {
+                var data = await _StudentServices.UpdateStudent(updateStudentDto,id);
+                return Ok(data);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
 
         }
         [HttpDelete("delete")]

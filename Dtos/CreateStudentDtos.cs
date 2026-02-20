@@ -6,10 +6,17 @@ namespace StudentManagementWiev.Dtos
     public class CreateStudentDtos
     {
         [Required]
-        public string Name { get; set; } = null!;
+        public string FirstName { get; set; }
 
         [Required]
-        public int Age { get; set; }
+        public string LastName { get; set; }
+
+        [Required]
+        public DateOnly DateOfbirst { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
 
         [Required]
         public string Class { get; set; } = null!;
