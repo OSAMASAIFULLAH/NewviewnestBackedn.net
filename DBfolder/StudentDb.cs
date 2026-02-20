@@ -5,6 +5,8 @@ namespace StudentManagementWiev.DBfolder
     public class StudentDb:DbContext
     {
         public StudentDb(DbContextOptions<StudentDb> options) : base(options) { }
-        public DbSet<Students> StudentsWiev { get; set; }
+        public DbSet<Student> Students { get; set; }
+        public DbSet<Subject> Subjects { get; set; }
+        public DbSet<StudentGrade> StudentGrades { get;set; }
     }
 }

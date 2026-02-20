@@ -5,16 +5,24 @@ namespace StudentManagementWiev.Dtos
 {
     public class UpdateStudentDto
     {
-       
-        public string Name { get; set; } = null!;
 
-      
-        public int Age { get; set; }
+        [Required]
+        public string FirstName { get; set; }
 
-      
+        [Required]
+        public string LastName { get; set; }
+
+        [Required]
+        public DateOnly DateOfBirst {  get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
+
+
         public string Class { get; set; } = null!;
 
-       
+        
         public Gender Gender { get; set; }
 
     }

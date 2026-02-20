@@ -12,7 +12,8 @@ builder.Services.AddControllers().AddJsonOptions(
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddScoped<Studentservices>();
+builder.Services.AddScoped<StudentService>();
+builder.Services.AddScoped<SubjectService>();
 builder.Services.AddDbContext<StudentDb>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("sdbs"));
